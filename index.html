@@ -57,7 +57,7 @@ h1, h2, h3 { font-weight: 650; letter-spacing: -0.035em; line-height: 1; text-wr
 .turn svg { width: 24px; height: 24px; }
 .flat { display: none; }
 .hero.nogl canvas { display: none; }
-.hero.nogl .flat { display: block; position: absolute; inset: 140px var(--gutter) 200px; width: calc(100% - 2*var(--gutter)); height: calc(100% - 340px); object-fit: contain; filter: grayscale(1); }
+.hero.nogl .flat { display: block; position: absolute; inset: 140px var(--gutter) 200px; width: calc(100% - 2*var(--gutter)); height: calc(100% - 340px); object-fit: contain; }
 
 /* Work */
 main > section { padding: clamp(56px, 9vw, 128px) var(--gutter) 0; }
@@ -68,14 +68,11 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 .card.third { grid-column: span 4; }
 .frame { overflow: hidden; background: var(--well); aspect-ratio: 16/9; }
 .card.third .frame { aspect-ratio: 1; }
-.frame > * { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
-.card:hover .frame > *, .card:focus-visible .frame > * { filter: none; }
+.frame > * { width: 100%; height: 100%; object-fit: cover; }
+.card:hover h3 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
 .card h3 { font-size: clamp(22px, 2vw, 30px); margin-top: 14px; }
 .card.wide h3 { font-size: clamp(26px, 3.2vw, 46px); margin-top: 18px; }
 .card p { color: var(--soft); margin-top: 5px; line-height: 1.4; max-width: 56ch; }
-.stills { display: grid; grid-template-columns: 1.51fr 1.78fr 1.78fr; gap: clamp(12px, 1.6vw, 24px); }
-.stills img { height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
-.stills img:hover { filter: none; }
 
 /* Resume + contact */
 .cv { display: grid; grid-template-columns: 7fr 4fr; gap: 48px clamp(32px, 7vw, 120px); }
@@ -122,10 +119,10 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 .cmp:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 @media (max-width: 760px) {
+  .cv, .lead, .blocks { grid-template-columns: minmax(0, 1fr); }
   .card, .card.wide, .card.third { grid-column: span 12; }
   .card.wide .frame, .card.third .frame { aspect-ratio: 16/10; }
-  .stills, .cv, .lead, .blocks { grid-template-columns: minmax(0, 1fr); }
-  .now { bottom: 18px; }
+    .now { bottom: 18px; }
   .turn button { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
@@ -157,14 +154,6 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 
   <section id="work"><h2>Work</h2><div class="work"></div></section>
 
-  <section id="stills"><h2>Stills</h2>
-    <div class="stills">
-      <img src="media/mega.jpg" loading="lazy" width="1144" height="757" alt="Man in a white shirt and red tie waving a cowboy hat while riding a brass missile through a pale sky">
-      <img src="media/beach.jpg" loading="lazy" width="1600" height="900" alt="Man in white leaning on a black vintage car at night, headlights on, stars overhead">
-      <img src="media/whale.jpg" loading="lazy" width="1600" height="900" alt="Black whale silhouette over painted blue and white water">
-    </div>
-  </section>
-
   <section id="resume"><h2>Resume</h2>
     <div class="cv">
       <ul>
@@ -172,7 +161,6 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
         <li><b>Undergraduate T.A., Otis College</b><time>Jan 2026–present</time><p>Expanded Studio Transmedia: Design for Change, with Professor Emma Kemp</p></li>
         <li><b>3D implementation, Otis College</b><time>Apr–May 2025</time><p>AR elements in Snap Lens Studio for the 2025 Animation senior show</p></li>
         <li><b>Program director and cofounder, Kit’s Backyard</b><time>2024–present</time><p>Nonprofit helping young adults pursue the arts and humanities</p></li>
-        <li><b>Event photographer, Startup Vegas</b><time>2023–2024</time><p>Photo, video and AV setup</p></li>
         <li><b>Honorable Mention, Digital Love: Art + Tech</b><time>Mar 2024</time><p>Clark County Public Arts, Las Vegas</p></li>
       </ul>
       <ul class="tools">
@@ -183,7 +171,6 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
         <li>Houdini, Nuke</li>
         <li>Snap Lens Studio</li>
         <li>Markerless motion capture</li>
-        <li>English, Polish, Ukrainian</li>
       </ul>
     </div>
   </section>
@@ -204,6 +191,7 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
      size    "wide", "third", or leave out for half width
      media   main clip; expects media/<media>.mp4 and media/<media>.jpg
      start   second the ring preview begins on (optional)
+     full    longer cut for the project page (optional)
      blocks  extra material on the project page:
                { text }                      a paragraph
                { img, cap, full, tall }      a still
@@ -211,86 +199,45 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
                { compare: [a, b], cap }      drag-to-compare, same framing
    ===================================================================== */
 const PROJECTS = [
-  { id: "missile-launch", title: "Missile Launch", size: "wide", media: "launch", start: 2.5,
+  { id: "missile-launch", title: "Missile Launch", size: "wide", media: "launch", full: "launch-full", start: 5.5,
     alt: "White-hot exhaust bursting from two rocket engines, seen from above in the dark",
     line: "Volumetric launch sequence. This is what you see when you lose The Countdown.",
     tools: "EmberGen, Unreal Engine, After Effects",
-    role: "Simulation, lighting, cameras, comp, sound",
+    role: "Simulation, lighting, cameras, comp",
     blocks: [
       { text: "About 2,700 frames of simulated fire and smoke, over 9 GB, brought into Unreal as Sparse Volume Textures and cut across three cameras." },
-      { img: "launch-day", cap: "The first render was in daylight. It read like a space launch.", alt: "Daylight render of the engines firing" },
-      { img: "launch-night", cap: "Relit at night with darker fog, then rendered again at 4K.", alt: "Night render of the engines firing" },
       { img: "launch-raw", cap: "Out of Unreal", alt: "Teal raw render of two engine bells" },
       { img: "launch-grade", cap: "Graded in After Effects", alt: "High-contrast black and white grade of two engine bells" },
+      { img: "launch-day", cap: "The first render was in daylight. It read like a space launch.", alt: "Daylight render of the engines firing" },
+      { img: "launch-night", cap: "Relit at night with darker fog, then rendered again at 4K.", alt: "Night render of the engines firing" },
       { img: "launch-editor", cap: "Volumes plus Niagara sparks in the editor", alt: "Unreal editor, top-down view of the engines firing" },
       { img: "launch-sim", tall: true, cap: "The sim in EmberGen. The missile’s engine is the emitter.", alt: "Missile exhaust simulating inside EmberGen" } ] },
 
-  { id: "countdown", title: "The Countdown", size: "wide", media: "countdown",
-    alt: "Stealth gameplay: a commander’s key outlined in red, ready to be pickpocketed",
+  { id: "countdown", title: "The Countdown", media: "countdown",
+    alt: "Third-person stealth gameplay through a dimly lit military base",
     line: "Stealth game. Get into the silo, steal the codes, stop the launch.",
     tools: "Unreal Engine, Blueprints",
     role: "Design, scripting, lighting, UI",
     blocks: [
-      { img: "countdown-silo", full: true, cap: "Level three: the silo", alt: "Missile standing in a circular silo, seen from above" },
-      { text: "Three levels against one clock. Pickpocket, disguise, sabotage, escape." },
       { img: "countdown-ai", cap: "Guards move between four states: patrol, suspicious, searching, alert.", alt: "Unreal behavior tree with four guard states" },
       { img: "countdown-blueprint", cap: "The logic behind it", alt: "Large Unreal Blueprint graph" },
-      { img: "countdown-mainframe", alt: "Rows of mainframe cabinets in black and white" },
-      { img: "countdown-tunnel", alt: "Service tunnel lined with pipes, lit by one bulb" },
-      { img: "countdown-helipad", alt: "Floodlit helipad at night" },
-      { img: "countdown-office", alt: "Guard walking through a security checkpoint" },
-      { img: "countdown-l2", cap: "Level two from outside", alt: "Cutaway of the underground level layout" },
-      { img: "countdown-l3", cap: "Level three from outside", alt: "Side view of the silo and connecting tunnel" } ],
-    credits: "Environment assets from FAB: Nuclear Missile Launch Bunker (Nimikko), Military Training Facility (Dekogon Studios), Warehouse (Quixel Megascans), Military Airport (Freshcan). Traversal built on Epic’s Game Animation Sample. Music from the Jazzpunk soundtrack." },
+      { img: "countdown-silo", full: true, cap: "Level three: the silo", alt: "Missile standing in a circular silo, seen from above" } ],
+    credits: "Environment assets from FAB: Nuclear Missile Launch Bunker (Nimikko), Military Training Facility (Dekogon Studios), Warehouse (Quixel Megascans), Military Airport (Freshcan). Traversal built on Epic’s Game Animation Sample." },
 
-  { id: "chronos-protocol", title: "Chronos Protocol", media: "chronos",
-    alt: "Pale sun over a desert research base",
-    line: "A shooter where the scroll wheel rewinds the whole level.",
-    tools: "Unreal Engine, Blueprints, Sequencer",
-    role: "Scripting, cinematic",
-    blocks: [
-      { img: "chronos-base", full: true, alt: "Research base on stilts in orange haze" },
-      { img: "chronos-door", full: true, alt: "Steel staircase beside a door lit red" } ] },
+  { id: "giorgio", title: "Giorgio by Moroder", media: "giorgio",
+    alt: "Sepia close-up of a digital human with a white mustache, mid-sentence",
+    line: "A digital human performing the Daft Punk monologue.",
+    tools: "Facial motion capture", role: "Animation", blocks: [] },
 
-  { id: "whistle-while-you-work", title: "Whistle While You Work", media: "film",
-    alt: "Explosion filling a workshop hallway in black and white",
-    line: "Super 8 short film with a digital explosion.",
-    tools: "Super 8, After Effects, Unreal Engine",
-    role: "Director, supporting actor, VFX",
-    blocks: [
-      { img: "film-title", alt: "Title card reading Whistle While You Work, a short film" },
-      { img: "film-flames", cap: "Flames composited through the credits", alt: "Flames burning over a courtyard at night" } ],
-    credits: "Starring Kit Chakryan. Thanks to Avery Beck." },
+  { id: "d2d", title: "Door 2 Door", media: "d2d",
+    alt: "Cel-shaded apartment hallway where a tenant answers the door and argues back",
+    line: "A salesman game where you pitch out loud and AI tenants argue back.",
+    tools: "Unreal Engine, Blueprints, Convai", role: "", blocks: [] },
 
-  { id: "warehouse", title: "Warehouse", media: "warehouse",
-    alt: "Instrument case packed with explosives on a cluttered workbench",
-    line: "A motion-captured scene, no suit, one lamp.",
-    tools: "Unreal Engine, Move One",
-    role: "Performance capture, lighting, cameras",
-    blocks: [ { vid: "mocap", tall: true, cap: "Captured from ordinary video with Move One.", alt: "White mannequin copying a seated performer shown in the corner" } ] },
-
-  { id: "fast", title: "All Roads Lead to F.A.S.T.", media: "busstop",
-    alt: "Bus shelter with All roads lead to F.A.S.T. on the glass as cars pass in front",
-    line: "Type composited into live footage, behind traffic and onto a turning page.",
-    tools: "After Effects", role: "Compositing",
-    blocks: [ { vid: "page", full: true, alt: "Magazine page turning beside a page of composited type" } ] },
-
-  { id: "romantic-aftermath", title: "Romantic Aftermath", size: "third", media: "aftermath",
-    alt: "Overgrown drive-thru glowing green in a dark forest",
-    line: "An overgrown drive-thru, wireframe to final comp.",
-    tools: "Blender", role: "Environment, lighting, comp",
-    blocks: [ { compare: ["aftermath-solid", "aftermath-final"], cap: "Drag to compare", alt: "Solid model against the final composite" } ] },
-
-  { id: "cannon", title: "Cannon", size: "third", media: "cannon",
-    alt: "Field cannon firing with a burst of flame, finished like old film",
-    line: "A three-second shot with an old film finish.",
-    tools: "3D, compositing", role: "Animation, effects, film look", blocks: [] },
-
-  { id: "windsock", title: "Windsock", size: "third", media: "windsock",
-    alt: "Orange and white windsock blowing against a blue sky",
-    line: "Wind-driven cloth with a procedural material.",
-    tools: "Unreal Engine", role: "Cloth, materials",
-    blocks: [ { vid: "windsock-material", full: true, cap: "The stripes are built in the material graph, not a texture.", alt: "Unreal material graph driving stripe patterns" } ] },
+  { id: "zero-gravity", title: "Zero Gravity", media: "iss",
+    alt: "Two digital astronauts drifting through a space station on degraded videotape",
+    line: "Space station previz, finished to look like VHS.",
+    tools: "Digital humans", role: "Previsualization", blocks: [] },
 ];
 </script>
 
@@ -336,8 +283,8 @@ function open(p) {
   view.innerHTML = `
     <div class="bar"><a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a><a href="#work" class="close">Close</a></div>
     <article>
-      <div class="lead"><h1 id="vtitle">${esc(p.title)}</h1><div><p>${esc(p.line)}</p><p>${esc(p.role)}.<br>${esc(p.tools)}.</p></div></div>
-      <div class="main">${clip(p.media, p.alt, "controls")}</div>
+      <div class="lead"><h1 id="vtitle">${esc(p.title)}</h1><div><p>${esc(p.line)}</p><p>${p.role ? esc(p.role) + ".<br>" : ""}${esc(p.tools)}.</p></div></div>
+      <div class="main">${clip(p.full || p.media, p.alt, "controls")}</div>
       <div class="blocks">${p.blocks.map(block).join("")}</div>
       ${p.credits ? `<p class="credits">${esc(p.credits)}</p>` : ""}
       <a class="next" href="#${n.id}"><span>Next</span><strong>${esc(n.title)}</strong></a>
@@ -373,7 +320,8 @@ route();
 
 /* ---------- ring ---------- */
 const hero = $(".hero"), canvas = $(".hero canvas"), label = $(".now a");
-const N = PROJECTS.length, STEP = Math.PI * 2 / N;
+/* a short list repeats round the ring so it always looks full */
+const N = PROJECTS.length, SLOTS = N * Math.ceil(8 / N), STEP = Math.PI * 2 / SLOTS;
 let current = -1, target = 0, turn = 0;
 const mod = (a, n) => ((a % n) + n) % n;
 function setCurrent(i) {
@@ -396,7 +344,7 @@ try {
   const R = 3.7, ARC = STEP * .84, W = 2 * R * Math.sin(ARC / 2), H = R * ARC * 9 / 16;
   const load = new THREE.TextureLoader();
 
-  const panels = PROJECTS.map((p, i) => {
+  const panels = Array.from({ length: SLOTS }, (_, i) => PROJECTS[i % N]).map((p, i) => {
     const geo = new THREE.CylinderGeometry(R, R, H, 24, 1, true, -ARC / 2, ARC);
     const mat = new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
@@ -406,9 +354,8 @@ try {
         void main(){
           vec2 c=u-.5; if(fit<1.) c.y*=fit; else c.x/=fit; c+=.5;
           vec3 t=mix(texture2D(map,c).rgb, texture2D(vid,c).rgb, mixv);
-          float g=dot(t,vec3(.299,.587,.114));
           float fog=clamp((d-near)/(far-near),0.,1.);
-          vec3 col=mix(vec3(g),bg,fog*.82);
+          vec3 col=mix(t,bg,fog*.82);
           if(!gl_FrontFacing) col=mix(col,bg,.35);
           gl_FragColor=vec4(mix(bg,col,on),1.);
         }` });
@@ -429,8 +376,8 @@ try {
     live = i; if (i < 0) return;
     const m = panels[i]; let v = m.userData.v;
     if (!v) {
-      v = m.userData.v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: `media/${PROJECTS[i].media}.mp4` });
-      v.setAttribute("playsinline", ""); v.onloadedmetadata = () => { v.currentTime = PROJECTS[i].start || 0; };
+      v = m.userData.v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: `media/${PROJECTS[i % N].media}.mp4` });
+      v.setAttribute("playsinline", ""); v.onloadedmetadata = () => { v.currentTime = PROJECTS[i % N].start || 0; };
       const t = new THREE.VideoTexture(v); t.colorSpace = THREE.NoColorSpace; m.userData.vt = t;
     }
     v.play().then(() => { if (live === i) { m.material.uniforms.vid.value = m.userData.vt; m.material.uniforms.mixv.value = 1; } }).catch(() => {});
@@ -478,8 +425,8 @@ try {
       ray.setFromCamera(pt, cam); const hit = ray.intersectObjects(panels)[0];
       if (!hit) return;
       const i = hit.object.userData.i;
-      if (i === current) location.hash = PROJECTS[i].id;
-      else { let d = mod(i - current, N); if (d > N / 2) d -= N; target += d; }
+      let d = mod(i - Math.round(turn), SLOTS); if (d > SLOTS / 2) d -= SLOTS;
+      if (d) target += d; else location.hash = PROJECTS[i % N].id;
     } else target = Math.round(target + Math.max(-3, Math.min(3, speed * 9)));
   };
   canvas.addEventListener("pointerup", drop); canvas.addEventListener("pointercancel", drop);
@@ -494,7 +441,7 @@ try {
     ring.rotation.y = -turn * STEP;
     panels.forEach(p => { if (p.userData.ready) { const o = p.material.uniforms.on; o.value += (1 - o.value) * Math.min(1, dt * 5); } });
     setCurrent(mod(Math.round(turn), N));
-    if (Math.abs(target - turn) < .06 && !held) runClip(current);
+    if (Math.abs(target - turn) < .06 && !held) runClip(mod(Math.round(turn), SLOTS));
     renderer.render(scene, cam);
   });
 } catch (err) { hero.classList.add("nogl"); }
