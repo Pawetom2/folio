@@ -226,13 +226,16 @@ const PROJECTS = [
 
   { id: "giorgio", title: "Giorgio by Moroder", media: "giorgio",
     alt: "Sepia close-up of a digital human with a white mustache, mid-sentence",
-    line: "A digital human performing the Daft Punk monologue.",
-    tools: "Facial motion capture", role: "Animation", blocks: [] },
+    line: "Motion capture test. A digital human performs the Daft Punk monologue.",
+    tools: "Unreal Engine, MetaHuman", role: "All motion capture", blocks: [] },
 
   { id: "d2d", title: "Door 2 Door", media: "d2d",
     alt: "Cel-shaded apartment hallway where a tenant answers the door and argues back",
     line: "A salesman game where you pitch out loud and AI tenants argue back.",
-    tools: "Unreal Engine, Blueprints, Convai", role: "", blocks: [] },
+    tools: "Unreal Engine, Blueprints, Convai", role: "Game design, Blueprints", blocks: [
+      { text: "Six tenants live in a data table, each with a personality and a weakness: loneliness, ego, FOMO. Every hallway shuffles who is behind which door." },
+      { text: "You get a random product, a clipboard and a microphone. The AI decides whether to buy, and its answer drives the game: the door is marked and your sales or rejections go up." } ],
+    credits: "Tenants speak through the Convai plugin. Characters are MetaHumans." },
 
   { id: "zero-gravity", title: "Zero Gravity", media: "iss",
     alt: "Two digital astronauts drifting through a space station on degraded videotape",
