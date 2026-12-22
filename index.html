@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pawel Tomasik</title>
-<meta name="claude:search" content="Portfolio of Pawel Tomasik, VFX and technical artist in Los Angeles. Unreal Engine, EmberGen, After Effects and Blender work: Missile Launch, The Countdown, Chronos Protocol, Whistle While You Work, plus resume and contact.">
+<meta name="claude:search" content="Portfolio of Pawel Tomasik, VFX and technical artist in Los Angeles. Unreal Engine, EmberGen and After Effects work: Missile Launch, The Countdown, Giorgio by Moroder, Door 2 Door, plus resume and contact.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="VFX and technical art for film and games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +104,7 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 .blocks figure.full, .blocks .text { grid-column: 1/-1; }
 .blocks .text { font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -0.015em; max-width: 34em; }
 .blocks figcaption { color: var(--soft); font-size: 15px; line-height: 1.4; margin-top: 10px; max-width: 60ch; }
+.blocks .text.side { grid-column: auto; }
 .blocks .tall { max-width: 420px; }
 .credits { border-top: 1px solid var(--line); margin-top: clamp(36px, 5vw, 72px); padding-top: 16px; color: var(--soft); font-size: 15px; max-width: 80ch; }
 .next { display: block; margin-top: clamp(48px, 8vw, 112px); text-decoration: none; }
@@ -193,7 +194,7 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
      start   second the ring preview begins on (optional)
      full    longer cut for the project page (optional)
      blocks  extra material on the project page:
-               { text }                      a paragraph
+               { text, side }                a paragraph; side: true sits beside a clip
                { img, cap, full, tall }      a still
                { vid, cap, full, tall }      a clip
                { compare: [a, b], cap }      drag-to-compare, same framing
@@ -213,34 +214,29 @@ const PROJECTS = [
       { img: "launch-editor", cap: "Volumes plus Niagara sparks in the editor", alt: "Unreal editor, top-down view of the engines firing" },
       { img: "launch-sim", tall: true, cap: "The sim in EmberGen. The missile’s engine is the emitter.", alt: "Missile exhaust simulating inside EmberGen" } ] },
 
-  { id: "countdown", title: "The Countdown", media: "countdown",
+  { id: "countdown", title: "The Countdown", size: "wide", media: "countdown",
     alt: "Third-person stealth gameplay through a dimly lit military base",
     line: "Stealth game. Get into the silo, steal the codes, stop the launch.",
     tools: "Unreal Engine, Blueprints",
     role: "Design, scripting, lighting, UI",
     blocks: [
-      { img: "countdown-ai", cap: "Guards move between four states: patrol, suspicious, searching, alert.", alt: "Unreal behavior tree with four guard states" },
-      { img: "countdown-blueprint", cap: "The logic behind it", alt: "Large Unreal Blueprint graph" },
-      { img: "countdown-silo", full: true, cap: "Level three: the silo", alt: "Missile standing in a circular silo, seen from above" } ],
+      { vid: "countdown-guard", cap: "How a guard thinks. Sight sets the state, the state picks the tasks.", alt: "Top-down animation of a guard spotting, chasing and losing the player while the matching behavior tree tasks light up" },
+      { img: "countdown-silo", cap: "Level three: the silo", alt: "Missile standing in a circular silo, seen from above" } ],
     credits: "Environment assets from FAB: Nuclear Missile Launch Bunker (Nimikko), Military Training Facility (Dekogon Studios), Warehouse (Quixel Megascans), Military Airport (Freshcan). Traversal built on Epic’s Game Animation Sample." },
 
   { id: "giorgio", title: "Giorgio by Moroder", media: "giorgio",
     alt: "Sepia close-up of a digital human with a white mustache, mid-sentence",
-    line: "Motion capture test. A digital human performs the Daft Punk monologue.",
-    tools: "Unreal Engine, MetaHuman", role: "All motion capture", blocks: [] },
+    line: "I built the digital human, then acted out the Daft Punk monologue as him.",
+    tools: "Unreal Engine, MetaHuman, Live Link, After Effects", role: "Character, performance, motion capture, comp", blocks: [
+      { text: "Performed and captured on a phone with Unreal’s Live Link app. Takes were processed in Unreal and composited in After Effects." } ] },
 
   { id: "d2d", title: "Door 2 Door", media: "d2d",
     alt: "Cel-shaded apartment hallway where a tenant answers the door and argues back",
     line: "A salesman game where you pitch out loud and AI tenants argue back.",
     tools: "Unreal Engine, Blueprints, Convai", role: "Game design, Blueprints", blocks: [
-      { text: "Six tenants live in a data table, each with a personality and a weakness: loneliness, ego, FOMO. Every hallway shuffles who is behind which door." },
-      { text: "You get a random product, a clipboard and a microphone. The AI decides whether to buy, and its answer drives the game: the door is marked and your sales or rejections go up." } ],
+      { vid: "d2d-logic", cap: "One real sale, step by step", alt: "Gameplay of a sale to a tenant named Rebecca, with each step of the game logic lighting up below" },
+      { side: true, text: "Six tenants live in a data table, each with a personality and a weakness: loneliness, ego, FOMO. Every hallway shuffles who is behind which door. The AI decides whether to buy, and its answer drives the game." } ],
     credits: "Tenants speak through the Convai plugin. Characters are MetaHumans." },
-
-  { id: "zero-gravity", title: "Zero Gravity", media: "iss",
-    alt: "Two digital astronauts drifting through a space station on degraded videotape",
-    line: "Space station previz, finished to look like VHS.",
-    tools: "Digital humans", role: "Previsualization", blocks: [] },
 ];
 </script>
 
@@ -275,7 +271,7 @@ document.querySelectorAll(".work video").forEach(v => seen.observe(v));
 const view = $(".view");
 let from = null;
 const block = b => {
-  if (b.text) return `<p class="text">${esc(b.text)}</p>`;
+  if (b.text) return `<p class="text${b.side ? " side" : ""}">${esc(b.text)}</p>`;
   const cap = b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : "";
   if (b.compare) return `<figure class="full"><div class="cmp"><img src="media/${b.compare[0]}.jpg" alt="${esc(b.alt)}"><img src="media/${b.compare[1]}.jpg" alt=""><input type="range" min="0" max="100" value="50" aria-label="${esc(b.cap)}"></div>${cap}</figure>`;
   const inner = b.vid ? clip(b.vid, b.alt, calm ? "controls" : "") : `<img src="media/${b.img}.jpg" alt="${esc(b.alt)}" loading="lazy">`;
