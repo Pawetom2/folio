@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawel Tomasik</title>
+<meta name="claude:search" content="Portfolio of Pawel Tomasik, VFX and technical artist in Los Angeles. Unreal Engine, EmberGen, After Effects and Blender work: Missile Launch, The Countdown, Chronos Protocol, Whistle While You Work, plus resume and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="VFX and technical art for film and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #0b0b0b; --soft: #5c5c5c; --line: #d9d9d9; --well: #f0f0f0;
+  --gutter: clamp(16px, 3.2vw, 48px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0a0a0a; --ink: #f2f2f2; --soft: #a0a0a0; --line: #2b2b2b; --well: #151515; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f2f2f2; --soft: #a0a0a0; --line: #2b2b2b; --well: #151515; color-scheme: dark; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body.locked { overflow: hidden; }
+img, video { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+h1, h2, h3 { font-weight: 650; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+
+/* Header */
+.top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); padding: 10px var(--gutter); }
+.mark { font-weight: 700; font-size: 34px; letter-spacing: -0.075em; line-height: 44px; text-decoration: none; margin-right: auto; }
+.top nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+.top nav a { text-decoration: none; line-height: 44px; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.theme { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; }
+.theme svg { width: 20px; height: 20px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+:root[data-theme="dark"] .theme svg { transform: rotate(180deg); }
+
+/* Ring */
+.hero { position: relative; height: 100svh; min-height: 560px; max-height: 1200px; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.hero canvas.drag { cursor: grabbing; }
+.hero .intro { position: absolute; z-index: 2; top: 72px; left: var(--gutter); pointer-events: none; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+.hero .intro span { display: block; color: var(--soft); font-weight: 400; }
+.now { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: clamp(18px, 3.4vh, 36px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; pointer-events: none; }
+.now a, .now button { pointer-events: auto; }
+.now a { text-decoration: none; min-width: 0; }
+.now strong { display: block; font-size: clamp(38px, min(6.6vw, 11vh), 104px); font-weight: 650; letter-spacing: -0.045em; line-height: .94; }
+.now a:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .1em; }
+.now small { display: block; font-size: 16px; color: var(--soft); margin-top: 12px; }
+.turn { display: flex; flex: none; margin: 0 -12px -8px 0; }
+.turn button { width: 48px; height: 48px; display: grid; place-items: center; }
+.turn svg { width: 24px; height: 24px; }
+.flat { display: none; }
+.hero.nogl canvas { display: none; }
+.hero.nogl .flat { display: block; position: absolute; inset: 140px var(--gutter) 200px; width: calc(100% - 2*var(--gutter)); height: calc(100% - 340px); object-fit: contain; filter: grayscale(1); }
+
+/* Work */
+main > section { padding: clamp(56px, 9vw, 128px) var(--gutter) 0; }
+section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3vw, 40px); }
+.work { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(36px, 5vw, 72px) clamp(12px, 1.6vw, 24px); }
+.card { grid-column: span 6; text-decoration: none; display: block; }
+.card.wide { grid-column: span 12; }
+.card.third { grid-column: span 4; }
+.frame { overflow: hidden; background: var(--well); aspect-ratio: 16/9; }
+.card.third .frame { aspect-ratio: 1; }
+.frame > * { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
+.card:hover .frame > *, .card:focus-visible .frame > * { filter: none; }
+.card h3 { font-size: clamp(22px, 2vw, 30px); margin-top: 14px; }
+.card.wide h3 { font-size: clamp(26px, 3.2vw, 46px); margin-top: 18px; }
+.card p { color: var(--soft); margin-top: 5px; line-height: 1.4; max-width: 56ch; }
+.stills { display: grid; grid-template-columns: 1.51fr 1.78fr 1.78fr; gap: clamp(12px, 1.6vw, 24px); }
+.stills img { height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s; }
+.stills img:hover { filter: none; }
+
+/* Resume + contact */
+.cv { display: grid; grid-template-columns: 7fr 4fr; gap: 48px clamp(32px, 7vw, 120px); }
+.cv li { list-style: none; border-top: 1px solid var(--line); padding: 16px 0 20px; display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; }
+.cv ul { padding: 0; }
+.cv b { font-weight: 600; letter-spacing: -0.01em; }
+.cv time { color: var(--soft); }
+.cv li p { grid-column: 1/-1; color: var(--soft); max-width: 60ch; }
+.cv .tools li { display: block; padding: 13px 0; }
+.end { padding-bottom: clamp(40px, 7vw, 96px) !important; }
+.end .mail { font-size: clamp(25px, 6.3vw, 104px); font-weight: 650; letter-spacing: -0.05em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.end .mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+.end p { margin-top: 20px; color: var(--soft); }
+.end p a { display: inline-block; line-height: 44px; }
+
+/* Project view */
+.view { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+.view[hidden] { display: none; }
+.view .bar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gutter); background: var(--bg); }
+.view .bar a { line-height: 44px; text-decoration: none; }
+.view .bar a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.view article { padding: clamp(12px, 2vw, 28px) var(--gutter) 64px; max-width: 1680px; margin: 0 auto; }
+.lead { display: grid; grid-template-columns: 7fr 4fr; gap: 20px clamp(32px, 7vw, 120px); align-items: end; margin-bottom: clamp(24px, 3vw, 44px); }
+.lead h1 { font-size: clamp(42px, 7.6vw, 124px); letter-spacing: -0.055em; line-height: .92; }
+.lead p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
+.lead p + p { color: var(--soft); font-size: 16px; margin-top: 10px; }
+.view .main video { max-height: 82vh; width: 100%; object-fit: contain; }
+.blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px) clamp(12px, 1.6vw, 24px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.blocks figure.full, .blocks .text { grid-column: 1/-1; }
+.blocks .text { font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -0.015em; max-width: 34em; }
+.blocks figcaption { color: var(--soft); font-size: 15px; line-height: 1.4; margin-top: 10px; max-width: 60ch; }
+.blocks .tall { max-width: 420px; }
+.credits { border-top: 1px solid var(--line); margin-top: clamp(36px, 5vw, 72px); padding-top: 16px; color: var(--soft); font-size: 15px; max-width: 80ch; }
+.next { display: block; margin-top: clamp(48px, 8vw, 112px); text-decoration: none; }
+.next span { color: var(--soft); display: block; margin-bottom: 8px; }
+.next strong { font-size: clamp(36px, 6vw, 92px); font-weight: 650; letter-spacing: -0.05em; line-height: .95; }
+.next:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .1em; }
+
+.cmp { position: relative; --x: 50%; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.cmp img { pointer-events: none; }
+.cmp img + img { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--x)); }
+.cmp::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cmp:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .card, .card.wide, .card.third { grid-column: span 12; }
+  .card.wide .frame, .card.third .frame { aspect-ratio: 16/10; }
+  .stills, .cv, .lead, .blocks { grid-template-columns: minmax(0, 1fr); }
+  .now { bottom: 18px; }
+  .turn button { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="top">
+  <div class="hero" role="region" aria-label="Featured work">
+    <canvas aria-hidden="true"></canvas>
+    <img class="flat" alt="">
+    <h1 class="intro">Pawel Tomasik<span>VFX and technical art for film and games</span></h1>
+    <div class="now">
+      <a href="#work"><strong></strong><small></small></a>
+      <div class="turn">
+        <button type="button" data-turn="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" data-turn="1" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <section id="work"><h2>Work</h2><div class="work"></div></section>
+
+  <section id="stills"><h2>Stills</h2>
+    <div class="stills">
+      <img src="media/mega.jpg" loading="lazy" width="1144" height="757" alt="Man in a white shirt and red tie waving a cowboy hat while riding a brass missile through a pale sky">
+      <img src="media/beach.jpg" loading="lazy" width="1600" height="900" alt="Man in white leaning on a black vintage car at night, headlights on, stars overhead">
+      <img src="media/whale.jpg" loading="lazy" width="1600" height="900" alt="Black whale silhouette over painted blue and white water">
+    </div>
+  </section>
+
+  <section id="resume"><h2>Resume</h2>
+    <div class="cv">
+      <ul>
+        <li><b>Otis College of Art and Design</b><time>2024–2028</time><p>BFA in Game and Entertainment Design</p></li>
+        <li><b>Undergraduate T.A., Otis College</b><time>Jan 2026–present</time><p>Expanded Studio Transmedia: Design for Change, with Professor Emma Kemp</p></li>
+        <li><b>3D implementation, Otis College</b><time>Apr–May 2025</time><p>AR elements in Snap Lens Studio for the 2025 Animation senior show</p></li>
+        <li><b>Program director and cofounder, Kit’s Backyard</b><time>2024–present</time><p>Nonprofit helping young adults pursue the arts and humanities</p></li>
+        <li><b>Event photographer, Startup Vegas</b><time>2023–2024</time><p>Photo, video and AV setup</p></li>
+        <li><b>Honorable Mention, Digital Love: Art + Tech</b><time>Mar 2024</time><p>Clark County Public Arts, Las Vegas</p></li>
+      </ul>
+      <ul class="tools">
+        <li>Unreal Engine: Blueprints, Niagara, Sequencer</li>
+        <li>After Effects, Premiere, Photoshop</li>
+        <li>EmberGen</li>
+        <li>Blender, Maya</li>
+        <li>Houdini, Nuke</li>
+        <li>Snap Lens Studio</li>
+        <li>Markerless motion capture</li>
+        <li>English, Polish, Ukrainian</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="end">
+    <a class="mail" href="mailto:paweljtomasik@gmail.com">paweljtomasik@gmail.com</a>
+    <p>Los Angeles. <a href="https://www.instagram.com/bullymagnet" target="_blank" rel="noopener">@bullymagnet on Instagram</a></p>
+  </section>
+</main>
+
+<div class="view" role="dialog" aria-modal="true" aria-labelledby="vtitle" tabindex="-1" hidden></div>
+
+<script>
+/* =====================================================================
+   PROJECTS. To add one: drop NAME.mp4 and NAME.jpg (a poster frame) in
+   media/, copy a block below, and change the words. Order here is the
+   order on the ring and in the grid.
+     size    "wide", "third", or leave out for half width
+     media   main clip; expects media/<media>.mp4 and media/<media>.jpg
+     start   second the ring preview begins on (optional)
+     blocks  extra material on the project page:
+               { text }                      a paragraph
+               { img, cap, full, tall }      a still
+               { vid, cap, full, tall }      a clip
+               { compare: [a, b], cap }      drag-to-compare, same framing
+   ===================================================================== */
+const PROJECTS = [
+  { id: "missile-launch", title: "Missile Launch", size: "wide", media: "launch", start: 2.5,
+    alt: "White-hot exhaust bursting from two rocket engines, seen from above in the dark",
+    line: "Volumetric launch sequence. This is what you see when you lose The Countdown.",
+    tools: "EmberGen, Unreal Engine, After Effects",
+    role: "Simulation, lighting, cameras, comp, sound",
+    blocks: [
+      { text: "About 2,700 frames of simulated fire and smoke, over 9 GB, brought into Unreal as Sparse Volume Textures and cut across three cameras." },
+      { img: "launch-day", cap: "The first render was in daylight. It read like a space launch.", alt: "Daylight render of the engines firing" },
+      { img: "launch-night", cap: "Relit at night with darker fog, then rendered again at 4K.", alt: "Night render of the engines firing" },
+      { img: "launch-raw", cap: "Out of Unreal", alt: "Teal raw render of two engine bells" },
+      { img: "launch-grade", cap: "Graded in After Effects", alt: "High-contrast black and white grade of two engine bells" },
+      { img: "launch-editor", cap: "Volumes plus Niagara sparks in the editor", alt: "Unreal editor, top-down view of the engines firing" },
+      { img: "launch-sim", tall: true, cap: "The sim in EmberGen. The missile’s engine is the emitter.", alt: "Missile exhaust simulating inside EmberGen" } ] },
+
+  { id: "countdown", title: "The Countdown", size: "wide", media: "countdown",
+    alt: "Stealth gameplay: a commander’s key outlined in red, ready to be pickpocketed",
+    line: "Stealth game. Get into the silo, steal the codes, stop the launch.",
+    tools: "Unreal Engine, Blueprints",
+    role: "Design, scripting, lighting, UI",
+    blocks: [
+      { img: "countdown-silo", full: true, cap: "Level three: the silo", alt: "Missile standing in a circular silo, seen from above" },
+      { text: "Three levels against one clock. Pickpocket, disguise, sabotage, escape." },
+      { img: "countdown-ai", cap: "Guards move between four states: patrol, suspicious, searching, alert.", alt: "Unreal behavior tree with four guard states" },
+      { img: "countdown-blueprint", cap: "The logic behind it", alt: "Large Unreal Blueprint graph" },
+      { img: "countdown-mainframe", alt: "Rows of mainframe cabinets in black and white" },
+      { img: "countdown-tunnel", alt: "Service tunnel lined with pipes, lit by one bulb" },
+      { img: "countdown-helipad", alt: "Floodlit helipad at night" },
+      { img: "countdown-office", alt: "Guard walking through a security checkpoint" },
+      { img: "countdown-l2", cap: "Level two from outside", alt: "Cutaway of the underground level layout" },
+      { img: "countdown-l3", cap: "Level three from outside", alt: "Side view of the silo and connecting tunnel" } ],
+    credits: "Environment assets from FAB: Nuclear Missile Launch Bunker (Nimikko), Military Training Facility (Dekogon Studios), Warehouse (Quixel Megascans), Military Airport (Freshcan). Traversal built on Epic’s Game Animation Sample. Music from the Jazzpunk soundtrack." },
+
+  { id: "chronos-protocol", title: "Chronos Protocol", media: "chronos",
+    alt: "Pale sun over a desert research base",
+    line: "A shooter where the scroll wheel rewinds the whole level.",
+    tools: "Unreal Engine, Blueprints, Sequencer",
+    role: "Scripting, cinematic",
+    blocks: [
+      { img: "chronos-base", full: true, alt: "Research base on stilts in orange haze" },
+      { img: "chronos-door", full: true, alt: "Steel staircase beside a door lit red" } ] },
+
+  { id: "whistle-while-you-work", title: "Whistle While You Work", media: "film",
+    alt: "Explosion filling a workshop hallway in black and white",
+    line: "Super 8 short film with a digital explosion.",
+    tools: "Super 8, After Effects, Unreal Engine",
+    role: "Director, supporting actor, VFX",
+    blocks: [
+      { img: "film-title", alt: "Title card reading Whistle While You Work, a short film" },
+      { img: "film-flames", cap: "Flames composited through the credits", alt: "Flames burning over a courtyard at night" } ],
+    credits: "Starring Kit Chakryan. Thanks to Avery Beck." },
+
+  { id: "warehouse", title: "Warehouse", media: "warehouse",
+    alt: "Instrument case packed with explosives on a cluttered workbench",
+    line: "A motion-captured scene, no suit, one lamp.",
+    tools: "Unreal Engine, Move One",
+    role: "Performance capture, lighting, cameras",
+    blocks: [ { vid: "mocap", tall: true, cap: "Captured from ordinary video with Move One.", alt: "White mannequin copying a seated performer shown in the corner" } ] },
+
+  { id: "fast", title: "All Roads Lead to F.A.S.T.", media: "busstop",
+    alt: "Bus shelter with All roads lead to F.A.S.T. on the glass as cars pass in front",
+    line: "Type composited into live footage, behind traffic and onto a turning page.",
+    tools: "After Effects", role: "Compositing",
+    blocks: [ { vid: "page", full: true, alt: "Magazine page turning beside a page of composited type" } ] },
+
+  { id: "romantic-aftermath", title: "Romantic Aftermath", size: "third", media: "aftermath",
+    alt: "Overgrown drive-thru glowing green in a dark forest",
+    line: "An overgrown drive-thru, wireframe to final comp.",
+    tools: "Blender", role: "Environment, lighting, comp",
+    blocks: [ { compare: ["aftermath-solid", "aftermath-final"], cap: "Drag to compare", alt: "Solid model against the final composite" } ] },
+
+  { id: "cannon", title: "Cannon", size: "third", media: "cannon",
+    alt: "Field cannon firing with a burst of flame, finished like old film",
+    line: "A three-second shot with an old film finish.",
+    tools: "3D, compositing", role: "Animation, effects, film look", blocks: [] },
+
+  { id: "windsock", title: "Windsock", size: "third", media: "windsock",
+    alt: "Orange and white windsock blowing against a blue sky",
+    line: "Wind-driven cloth with a procedural material.",
+    tools: "Unreal Engine", role: "Cloth, materials",
+    blocks: [ { vid: "windsock-material", full: true, cap: "The stripes are built in the material graph, not a texture.", alt: "Unreal material graph driving stripe patterns" } ] },
+];
+</script>
+
+<script type="module">
+const $ = (s, el = document) => el.querySelector(s);
+const root = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- theme ---------- */
+const store = { get() { try { return localStorage.getItem("theme"); } catch { return null; } }, set(v) { try { localStorage.setItem("theme", v); } catch {} } };
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+if (store.get()) root.dataset.theme = store.get();
+$(".theme").onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; store.set(root.dataset.theme); };
+
+/* ---------- clips play only while on screen ---------- */
+const clip = (name, alt, extra = "") =>
+  `<video src="media/${name}.mp4" poster="media/${name}.jpg" muted loop playsinline preload="none" aria-label="${esc(alt)}" ${extra}></video>`;
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause();
+}), { threshold: .25 });
+
+/* ---------- grid ---------- */
+$(".work").innerHTML = PROJECTS.map(p => `
+  <a class="card ${p.size || ""}" href="#${p.id}">
+    <div class="frame">${clip(p.media, p.alt)}</div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.line)}</p>
+  </a>`).join("");
+document.querySelectorAll(".work video").forEach(v => seen.observe(v));
+
+/* ---------- project pages ---------- */
+const view = $(".view");
+let from = null;
+const block = b => {
+  if (b.text) return `<p class="text">${esc(b.text)}</p>`;
+  const cap = b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : "";
+  if (b.compare) return `<figure class="full"><div class="cmp"><img src="media/${b.compare[0]}.jpg" alt="${esc(b.alt)}"><img src="media/${b.compare[1]}.jpg" alt=""><input type="range" min="0" max="100" value="50" aria-label="${esc(b.cap)}"></div>${cap}</figure>`;
+  const inner = b.vid ? clip(b.vid, b.alt, calm ? "controls" : "") : `<img src="media/${b.img}.jpg" alt="${esc(b.alt)}" loading="lazy">`;
+  return `<figure class="${b.full ? "full" : ""} ${b.tall ? "tall" : ""}">${inner}${cap}</figure>`;
+};
+function open(p) {
+  const n = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  view.innerHTML = `
+    <div class="bar"><a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a><a href="#work" class="close">Close</a></div>
+    <article>
+      <div class="lead"><h1 id="vtitle">${esc(p.title)}</h1><div><p>${esc(p.line)}</p><p>${esc(p.role)}.<br>${esc(p.tools)}.</p></div></div>
+      <div class="main">${clip(p.media, p.alt, "controls")}</div>
+      <div class="blocks">${p.blocks.map(block).join("")}</div>
+      ${p.credits ? `<p class="credits">${esc(p.credits)}</p>` : ""}
+      <a class="next" href="#${n.id}"><span>Next</span><strong>${esc(n.title)}</strong></a>
+    </article>`;
+  view.querySelectorAll("video").forEach(v => seen.observe(v));
+  const range = $(".cmp input", view);
+  if (range) range.oninput = () => range.parentNode.style.setProperty("--x", range.value + "%");
+  if (view.hidden) from = document.activeElement;
+  view.hidden = false; view.scrollTop = 0; document.body.classList.add("locked"); setInert(true);
+  view.focus({ preventScroll: true });
+}
+const setInert = on => [$(".top"), $("main")].forEach(el => el.inert = on);
+function close() {
+  if (view.hidden) return;
+  view.querySelectorAll("video").forEach(v => { seen.unobserve(v); v.pause(); });
+  view.hidden = true; view.innerHTML = ""; document.body.classList.remove("locked"); setInert(false);
+  from?.focus?.({ preventScroll: true });
+}
+let lastY = 0;
+function route() {
+  const p = PROJECTS.find(p => "#" + p.id === location.hash);
+  if (p) { if (view.hidden) lastY = scrollY; open(p); } else close();
+}
+addEventListener("hashchange", route);
+addEventListener("keydown", e => { if (e.key === "Escape" && !view.hidden) leave(); });
+view.addEventListener("click", e => { if (e.target.closest(".close")) { e.preventDefault(); leave(); } });
+function leave() {
+  const y = lastY;
+  history.pushState(null, "", location.pathname + location.search);
+  close(); scrollTo({ top: y, behavior: "instant" });
+}
+route();
+
+/* ---------- ring ---------- */
+const hero = $(".hero"), canvas = $(".hero canvas"), label = $(".now a");
+const N = PROJECTS.length, STEP = Math.PI * 2 / N;
+let current = -1, target = 0, turn = 0;
+const mod = (a, n) => ((a % n) + n) % n;
+function setCurrent(i) {
+  if (i === current) return;
+  current = i; const p = PROJECTS[i];
+  label.href = "#" + p.id; $("strong", label).textContent = p.title; $("small", label).textContent = p.tools;
+  $(".flat").src = `media/${p.media}.jpg`;
+}
+setCurrent(0);
+document.querySelectorAll("[data-turn]").forEach(b => b.onclick = () => {
+  target = Math.round(target) + Number(b.dataset.turn);
+  if (hero.classList.contains("nogl")) setCurrent(mod(target, N));
+});
+
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+  const ring = new THREE.Group(), tilt = new THREE.Group(); tilt.add(ring); scene.add(tilt);
+  const R = 3.7, ARC = STEP * .84, W = 2 * R * Math.sin(ARC / 2), H = R * ARC * 9 / 16;
+  const load = new THREE.TextureLoader();
+
+  const panels = PROJECTS.map((p, i) => {
+    const geo = new THREE.CylinderGeometry(R, R, H, 24, 1, true, -ARC / 2, ARC);
+    const mat = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      uniforms: { map: { value: null }, vid: { value: null }, mixv: { value: 0 }, fit: { value: 1 }, on: { value: 0 }, bg: { value: new THREE.Color() }, near: { value: 1 }, far: { value: 2 } },
+      vertexShader: `varying vec2 u; varying float d; void main(){ u=uv; vec4 m=modelViewMatrix*vec4(position,1.); d=-m.z; gl_Position=projectionMatrix*m; }`,
+      fragmentShader: `uniform sampler2D map, vid; uniform float mixv, fit, on, near, far; uniform vec3 bg; varying vec2 u; varying float d;
+        void main(){
+          vec2 c=u-.5; if(fit<1.) c.y*=fit; else c.x/=fit; c+=.5;
+          vec3 t=mix(texture2D(map,c).rgb, texture2D(vid,c).rgb, mixv);
+          float g=dot(t,vec3(.299,.587,.114));
+          float fog=clamp((d-near)/(far-near),0.,1.);
+          vec3 col=mix(vec3(g),bg,fog*.82);
+          if(!gl_FrontFacing) col=mix(col,bg,.35);
+          gl_FragColor=vec4(mix(bg,col,on),1.);
+        }` });
+    const mesh = new THREE.Mesh(geo, mat); mesh.rotation.y = i * STEP; mesh.userData.i = i; ring.add(mesh);
+    load.load(`media/${p.media}.jpg`, t => {
+      t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8;
+      const im = t.image; mat.uniforms.fit.value = (im.width / im.height) / (16 / 9);
+      mat.uniforms.map.value = t; mat.uniforms.vid.value ??= t; mesh.userData.ready = true;
+    });
+    return mesh;
+  });
+
+  /* the front panel runs its clip */
+  let live = -1;
+  function runClip(i) {
+    if (i === live || calm) return;
+    if (live >= 0) { const o = panels[live]; o.userData.v?.pause(); o.material.uniforms.mixv.value = 0; }
+    live = i; if (i < 0) return;
+    const m = panels[i]; let v = m.userData.v;
+    if (!v) {
+      v = m.userData.v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: `media/${PROJECTS[i].media}.mp4` });
+      v.setAttribute("playsinline", ""); v.onloadedmetadata = () => { v.currentTime = PROJECTS[i].start || 0; };
+      const t = new THREE.VideoTexture(v); t.colorSpace = THREE.NoColorSpace; m.userData.vt = t;
+    }
+    v.play().then(() => { if (live === i) { m.material.uniforms.vid.value = m.userData.vt; m.material.uniforms.mixv.value = 1; } }).catch(() => {});
+  }
+
+  function paint() {
+    const c = isDark() ? 10 / 255 : 1;
+    panels.forEach(p => p.material.uniforms.bg.value.setRGB(c, c, c));
+  }
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint); paint();
+
+  function size() {
+    const w = hero.clientWidth, h = hero.clientHeight, a = w / h;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+    cam.aspect = a; const t = Math.tan(cam.fov * Math.PI / 360);
+    /* front panel fills 86% of a phone, or 41% of the height on a desktop */
+    const dist = Math.max(W / (2 * t * a * .86), H / (2 * t * .41));
+    cam.position.set(0, 0, R + dist); cam.lookAt(0, 0, 0);
+    tilt.rotation.x = a < 1 ? .27 : .21;
+    /* sit the front panel just above the middle, clear of the title */
+    tilt.position.y = R * Math.sin(tilt.rotation.x) + (a < 1 ? -.02 : .025) * 2 * t * dist;
+    panels.forEach(p => { p.material.uniforms.near.value = dist + .3; p.material.uniforms.far.value = dist + 2 * R; });
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(hero); size();
+
+  /* drag, flick, tap */
+  let held = null, speed = 0, moved = 0;
+  const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+  canvas.addEventListener("pointerdown", e => { held = { x: e.clientX, t: target }; moved = 0; speed = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add("drag"); });
+  canvas.addEventListener("pointermove", e => {
+    if (!held) return;
+    const k = 1 / (hero.clientWidth * (hero.clientWidth < hero.clientHeight ? .8 : .36));
+    const next = held.t - (e.clientX - held.x) * k;
+    speed = speed * .6 + (next - target) * .4; target = next; moved = Math.max(moved, Math.abs(e.clientX - held.x));
+  });
+  const drop = e => {
+    if (!held) return; held = null; canvas.classList.remove("drag");
+    if (e.type === "pointercancel" ) { target = Math.round(target); return; }
+    if (moved < 8) {
+      target = Math.round(target);
+      const b = canvas.getBoundingClientRect();
+      pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
+      ray.setFromCamera(pt, cam); const hit = ray.intersectObjects(panels)[0];
+      if (!hit) return;
+      const i = hit.object.userData.i;
+      if (i === current) location.hash = PROJECTS[i].id;
+      else { let d = mod(i - current, N); if (d > N / 2) d -= N; target += d; }
+    } else target = Math.round(target + Math.max(-3, Math.min(3, speed * 9)));
+  };
+  canvas.addEventListener("pointerup", drop); canvas.addEventListener("pointercancel", drop);
+
+  if (!calm && !location.hash) turn = -2.2;
+  let visible = true, last = performance.now();
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (!visible) runClip(-1); }).observe(hero);
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!visible || !view.hidden) { if (live >= 0) runClip(-1); return; }
+    turn = calm ? target : turn + (target - turn) * (1 - Math.exp(-dt * (held ? 18 : 4.2)));
+    ring.rotation.y = -turn * STEP;
+    panels.forEach(p => { if (p.userData.ready) { const o = p.material.uniforms.on; o.value += (1 - o.value) * Math.min(1, dt * 5); } });
+    setCurrent(mod(Math.round(turn), N));
+    if (Math.abs(target - turn) < .06 && !held) runClip(current);
+    renderer.render(scene, cam);
+  });
+} catch (err) { hero.classList.add("nogl"); }
+</script>
+</body>
+</html>
