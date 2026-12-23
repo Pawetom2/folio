@@ -2,10 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pawel Tomasik</title>
-<meta name="claude:search" content="Portfolio of Pawel Tomasik, VFX and technical artist in Los Angeles. Unreal Engine, EmberGen and After Effects work: Missile Launch, The Countdown, Giorgio by Moroder, Door 2 Door, plus resume and contact.">
+<title>Pawel Tomasik, VFX and technical artist</title>
+<meta name="claude:search" content="Portfolio of Pawel Tomasik, VFX and technical artist in Los Angeles. Unreal Engine, EmberGen and After Effects work: Missile Launch, The Countdown, Giorgio by Moroder, Door 2 Door, plus tools and contact.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="VFX and technical art for film and games.">
+<meta name="description" content="VFX and technical art for film and games. Unreal Engine, EmberGen, After Effects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pawetom2.github.io/folio/">
+<meta property="og:title" content="Pawel Tomasik">
+<meta property="og:description" content="VFX and technical art for film and games">
+<meta property="og:image" content="https://pawetom2.github.io/folio/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='23' fill='%23fff'%3Ep%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
@@ -74,14 +83,13 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 .card.wide h3 { font-size: clamp(26px, 3.2vw, 46px); margin-top: 18px; }
 .card p { color: var(--soft); margin-top: 5px; line-height: 1.4; max-width: 56ch; }
 
-/* Resume + contact */
+/* About + contact */
 .cv { display: grid; grid-template-columns: 7fr 4fr; gap: 48px clamp(32px, 7vw, 120px); }
-.cv li { list-style: none; border-top: 1px solid var(--line); padding: 16px 0 20px; display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; }
+.cv li { list-style: none; border-top: 1px solid var(--line); padding: 16px 0 20px; }
 .cv ul { padding: 0; }
 .cv b { font-weight: 600; letter-spacing: -0.01em; }
-.cv time { color: var(--soft); }
 .cv li p { grid-column: 1/-1; color: var(--soft); max-width: 60ch; }
-.cv .tools li { display: block; padding: 13px 0; }
+.cv .bio { font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -0.015em; max-width: 30em; }
 .end { padding-bottom: clamp(40px, 7vw, 96px) !important; }
 .end .mail { font-size: clamp(25px, 6.3vw, 104px); font-weight: 650; letter-spacing: -0.05em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
 .end .mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
@@ -133,7 +141,7 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 
 <header class="top">
   <a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <button class="theme" type="button" aria-label="Switch between light and dark">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
   </button>
@@ -155,30 +163,21 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 
   <section id="work"><h2>Work</h2><div class="work"></div></section>
 
-  <section id="resume"><h2>Resume</h2>
+  <section id="about"><h2>About</h2>
     <div class="cv">
+      <p class="bio">I make effects, digital humans and game systems, mostly in Unreal Engine. I study Game and Entertainment Design at Otis College of Art and Design, class of 2028, and work in the Otis video lab.</p>
       <ul>
-        <li><b>Otis College of Art and Design</b><time>2024–2028</time><p>BFA in Game and Entertainment Design</p></li>
-        <li><b>Undergraduate T.A., Otis College</b><time>Jan 2026–present</time><p>Expanded Studio Transmedia: Design for Change, with Professor Emma Kemp</p></li>
-        <li><b>3D implementation, Otis College</b><time>Apr–May 2025</time><p>AR elements in Snap Lens Studio for the 2025 Animation senior show</p></li>
-        <li><b>Program director and cofounder, Kit’s Backyard</b><time>2024–present</time><p>Nonprofit helping young adults pursue the arts and humanities</p></li>
-        <li><b>Honorable Mention, Digital Love: Art + Tech</b><time>Mar 2024</time><p>Clark County Public Arts, Las Vegas</p></li>
-      </ul>
-      <ul class="tools">
-        <li>Unreal Engine: Blueprints, Niagara, Sequencer</li>
-        <li>After Effects, Premiere, Photoshop</li>
-        <li>EmberGen</li>
-        <li>Blender, Maya</li>
-        <li>Houdini, Nuke</li>
-        <li>Snap Lens Studio</li>
-        <li>Markerless motion capture</li>
+        <li><b>Real time</b><p>Unreal Engine: Blueprints, Niagara, Sequencer, MetaHuman</p></li>
+        <li><b>Simulation</b><p>EmberGen, Houdini</p></li>
+        <li><b>Comp and edit</b><p>After Effects, Nuke, Premiere</p></li>
+        <li><b>3D</b><p>Blender, Maya</p></li>
       </ul>
     </div>
   </section>
 
   <section id="contact" class="end">
     <a class="mail" href="mailto:paweljtomasik@gmail.com">paweljtomasik@gmail.com</a>
-    <p>Los Angeles. <a href="https://www.instagram.com/bullymagnet" target="_blank" rel="noopener">@bullymagnet on Instagram</a></p>
+    <p>Los Angeles. <a href="https://www.instagram.com/bullymagnet" target="_blank" rel="noopener">Instagram</a></p>
   </section>
 </main>
 
@@ -270,6 +269,7 @@ document.querySelectorAll(".work video").forEach(v => seen.observe(v));
 /* ---------- project pages ---------- */
 const view = $(".view");
 let from = null;
+const siteTitle = document.title;
 const block = b => {
   if (b.text) return `<p class="text${b.side ? " side" : ""}">${esc(b.text)}</p>`;
   const cap = b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : "";
@@ -279,6 +279,7 @@ const block = b => {
 };
 function open(p) {
   const n = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  document.title = `${p.title}, Pawel Tomasik`;
   view.innerHTML = `
     <div class="bar"><a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a><a href="#work" class="close">Close</a></div>
     <article>
@@ -298,6 +299,7 @@ function open(p) {
 const setInert = on => [$(".top"), $("main")].forEach(el => el.inert = on);
 function close() {
   if (view.hidden) return;
+  document.title = siteTitle;
   view.querySelectorAll("video").forEach(v => { seen.unobserve(v); v.pause(); });
   view.hidden = true; view.innerHTML = ""; document.body.classList.remove("locked"); setInert(false);
   from?.focus?.({ preventScroll: true });
