@@ -45,6 +45,9 @@ h1, h2, h3 { font-weight: 650; letter-spacing: -0.035em; line-height: 1; text-wr
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .top nav a { text-decoration: none; line-height: 44px; }
 .top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.top nav a[href="#work"] { display: none; }
+@media (min-width: 480px) { .top nav a[href="#work"] { display: inline; } }
+@media (max-width: 359px) { .top nav a[href="#about"] { display: none; } }
 .theme { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; }
 .theme svg { width: 20px; height: 20px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 :root[data-theme="dark"] .theme svg { transform: rotate(180deg); }
@@ -142,7 +145,7 @@ section > h2 { font-size: clamp(32px, 4.4vw, 64px); margin-bottom: clamp(20px, 3
 
 <header class="top">
   <a class="mark" href="#top" aria-label="Pawel Tomasik, home">pawel</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="PawelTomasik_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a></nav>
   <button class="theme" type="button" aria-label="Switch between light and dark">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
   </button>
